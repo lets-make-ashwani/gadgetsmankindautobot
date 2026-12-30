@@ -1,24 +1,34 @@
-# 🚀 Gadgets Mankind Automation Pipeline
+# Gadgets Mankind Automation Pipeline
 
-An end-to-end, 100% automated content pipeline that:
-1. Scans the Telegram bulk video channel (`@allterapost`) in **chronological order** (oldest video to newest video).
-2. Downloads the video and extracts the audio.
-3. Transcribes & translates Hindi voice to English using **Groq Whisper Large v3**.
-4. Generates a natural, spoken English voiceover dub script and viral social media captions using **Groq LLaMA/GPT-OSS 120B**.
-5. Synthesizes human-like neural English audio via **Edge-TTS** (`en-US-ChristopherNeural`).
-6. Cleans duplicate metadata and muxes the new English audio into the video using **FFmpeg**.
-7. Publishes the video as an **Instagram Reel** (`@gadgetsmankind`) and **Facebook Page Video** (`Gadgets mankind`) using Meta's official Graph API with **permanent tokens**.
-8. Automatically tracks processed message IDs in `tracker.json` so no video is ever repeated.
+End-to-end Python automation service that pulls videos from Telegram in chronological order, handles AI audio dubbing/transcription, manages affiliate links, and publishes to Instagram and Facebook.
 
----
+## Key Modules
 
-## 📁 Directory Structure
-* `config.json`: Configuration for Telegram, Groq, Meta Page, and Instagram IDs.
-* `tracker.json`: Records the last processed Telegram message ID.
-* `ai_dubber.py`: AI voice extraction, Whisper translation, Edge-TTS dubbing, and FFmpeg muxing.
-* `publisher.py`: Resumable Instagram Reel and Facebook Page video uploaders.
-* `telegram_extractor.py`: Fetches and downloads bulk videos from Telegram in oldest-to-newest order.
-* `pipeline.py`: Master orchestrator with continuous interval loop or single-run modes.
-* `Login_Telegram.bat`: One-time setup to log in to Telegram.
-* `Process_Next_Video_Now.bat`: 1-Click launcher to process and publish 1 video immediately.
-* `Start_Continuous_Automation.bat`: 1-Click launcher to run the 24/7 continuous automation (every 3 hours).
+- `telegram_extractor.py` — Fetches queued videos via Telethon.
+- `ai_dubber.py` — AI transcription, LLM processing, and voice synthesis (`groq`, `edge-tts`).
+- `affiliate_manager.py` & `auto_dm.py` — Affiliate link mapping and messaging automation helpers.
+- `publisher.py` — Meta Graph API publishing for Facebook and Instagram.
+- `db_mongo.py` & `ist_time.py` — MongoDB tracking and Indian Standard Time (IST) logging.
+- `app.py` & `log_streamer.py` — FastAPI web dashboard with live log streaming.
+
+## Tech Stack
+
+Python · FastAPI · Uvicorn · Telethon · Groq SDK · Edge TTS · PyMongo · Requests · Docker
+
+## Setup
+
+```bash
+git clone https://github.com/lets-make-ashwani/gadgetsmankindautobot.git
+cd gadgetsmankindautobot
+pip install -r requirements.txt
+cp .env.example .env
+uvicorn app:app --host 0.0.0.0 --port 8000
+```
+
+## Environment Variables
+
+See `.env.example`: `TELEGRAM_API_ID`, `TELEGRAM_API_HASH`, `TELEGRAM_CHANNEL`, `TELEGRAM_STRING_SESSION`, `GROQ_API_KEY`, `GROQ_TRANSCRIPTION_MODEL`, `GROQ_LLM_MODEL`, `GROQ_TTS_VOICE`, `META_PAGE_ID`, `META_PAGE_NAME`, `META_PAGE_TOKEN`, `META_INSTAGRAM_ID`, `META_INSTAGRAM_USERNAME`, `PIPELINE_ORDER`, `PIPELINE_INTERVAL_HOURS`, `AUTO_DUB_ENGLISH`, `POST_TO_INSTAGRAM`, `POST_TO_FACEBOOK`, `MONGODB_URI`, `MONGODB_DATABASE`.
+
+## License
+
+No license file is currently included in this repository. All rights reserved by the author unless otherwise specified.
